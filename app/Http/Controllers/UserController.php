@@ -25,7 +25,9 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:6',
+            'password' => 'required|min:6|confirmed',
+        ], [
+            'password.confirmed' => 'Konfirmasi password tidak cocok dengan password.',
         ]);
 
         User::create([
@@ -53,6 +55,9 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users,email,' . $user->id,
+            'password' => 'nullable|min:6|confirmed',
+        ], [
+            'password.confirmed' => 'Konfirmasi password tidak cocok dengan password.',
         ]);
 
         $user->name = $request->name;

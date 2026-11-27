@@ -81,6 +81,9 @@
         <label>Password</label>
         <input type="password" name="password" required>
 
+        <label>Konfirmasi Password</label>
+        <input type="password" name="password_confirmation" required>
+
         <button type="submit">Simpan</button>
 
         <a href="{{ route('users.index') }}">Kembali</a>
